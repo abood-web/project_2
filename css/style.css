@@ -1,0 +1,1650 @@
+/* ===== المتغيرات (عدّل الألوان من هنا) ===== */
+:root {
+  --primary-color: #7f999a;
+  --accent-color: #dbb8a5;
+  --text-color: #191919;
+  --muted-color: #8d8d8d;
+  --bg-light: #f5f5f5;
+  --tran: all 0.4s ease-in-out;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Kufi Arabic", sans-serif;
+  color: var(--text-color);
+}
+
+/* MDB بيحط padding على الشمال لأي ul */
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+a,
+a:hover {
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #3f5a5b;
+  outline-offset: 3px;
+}
+
+.skip_link {
+  position: absolute;
+  top: -100px;
+  right: 12px;
+  z-index: 3000;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: var(--text-color);
+  color: #fff;
+}
+
+.skip_link:focus {
+  top: 8px;
+  color: #fff;
+}
+
+.demo_toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 3000;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background-color: var(--text-color);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: var(--tran);
+}
+
+.demo_toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* ===== Start header_section ===== */
+.header_section .icon_bar {
+  height: 36px;
+  background-color: var(--primary-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header_section .icon_bar ul {
+  direction: ltr;
+  display: flex;
+  gap: 18px;
+  margin: 0;
+}
+
+.header_section .icon_bar a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 24px;
+  font-size: 18px;
+  color: #fff;
+  transition: var(--tran);
+}
+
+.header_section .icon_bar a:hover {
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.header_section .main_nav {
+  position: relative;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.header_section .main_nav .container {
+  max-width: 1340px;
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+}
+
+.header_section .nav_logo {
+  display: flex;
+  align-items: center;
+  color: var(--text-color);
+}
+
+.header_section .nav_logo img {
+  width: 66px;
+  height: 70px;
+}
+
+.header_section .logo_line {
+  width: 5px;
+  height: 34px;
+  border-radius: 5px;
+  background-color: var(--accent-color);
+  margin-inline: 7px 14px;
+}
+
+.header_section .logo_text {
+  display: flex;
+  flex-direction: column;
+}
+
+.header_section .logo_text strong {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.header_section .logo_text span {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.header_section .nav_menu {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-inline-start: 16px;
+}
+
+.header_section .nav_links {
+  display: flex;
+  gap: 35px;
+  margin: 0;
+}
+
+.header_section .nav_links a {
+  display: block;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--muted-color);
+  white-space: nowrap;
+  transition: var(--tran);
+}
+
+.header_section .nav_links a::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: var(--tran);
+}
+
+.header_section .nav_links a:hover,
+.header_section .nav_links a.active {
+  color: var(--text-color);
+}
+
+.header_section .nav_links a.active {
+  font-weight: 700;
+}
+
+.header_section .nav_links a:hover::after {
+  width: 100%;
+}
+
+.header_section .login_btn {
+  width: 150px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  background-color: var(--primary-color);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  transition: var(--tran);
+}
+
+.header_section .login_btn:hover {
+  background-color: transparent;
+  color: var(--primary-color);
+}
+
+.header_section .menu_btn {
+  display: none;
+}
+
+/* ===== التابلت والموبايل ===== */
+@media (max-width: 1199.98px) {
+  .header_section .main_nav .container {
+    justify-content: space-between;
+  }
+
+  .header_section .menu_btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    background-color: transparent;
+    cursor: pointer;
+  }
+
+  .header_section .menu_btn span {
+    width: 22px;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: var(--tran);
+  }
+
+  .header_section .menu_btn[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .header_section .menu_btn[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header_section .menu_btn[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .header_section .nav_menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 1000;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 8px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  .header_section .nav_menu.open {
+    display: flex;
+  }
+
+  .header_section .nav_links {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .header_section .main_nav .container {
+    min-height: 76px;
+  }
+
+  .header_section .nav_logo img {
+    width: 48px;
+    height: 51px;
+  }
+
+  .header_section .logo_line {
+    width: 4px;
+    height: 28px;
+    margin-inline: 6px 8px;
+  }
+
+  .header_section .logo_text strong {
+    font-size: 15px;
+  }
+
+  .header_section .logo_text span {
+    font-size: 11px;
+  }
+}
+/* شاشات أصغر من 360 */
+@media (max-width: 359.98px) {
+  .header_section .nav_logo img {
+    width: 38px;
+    height: 40px;
+  }
+
+  .header_section .logo_text strong {
+    font-size: 12px;
+  }
+
+  .header_section .logo_text span {
+    font-size: 10px;
+  }
+}
+/* ===== End header_section ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ===== عام للسكاشن ===== */
+main h2,
+main h3,
+main h4,
+main p,
+main dl,
+main dd,
+footer h3,
+footer p {
+  margin: 0;
+}
+
+/* MDB بيوسّع الـ container لـ 1320، والتصميم عرضه 1110 */
+@media (min-width: 1200px) {
+  main .container,
+  .footer_section .container {
+    max-width: 1140px;
+  }
+}
+
+main h2,
+main h3 {
+  text-wrap: balance;
+}
+
+section[id],
+#halaqat {
+  scroll-margin-top: 20px;
+}
+
+.section_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 46px;
+}
+
+.section_head h2 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.more_btn {
+  padding: 6px 16px;
+  border-radius: 8px;
+  background-color: #e6e6e6;
+  color: #606060;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: var(--tran);
+}
+
+.more_btn:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.cards_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+/* ===== Start slider_section ===== */
+.slider_section {
+  padding: 41px 0 28px;
+  background-color: #f0f0f0;
+}
+
+.slider_section .slider_box {
+  position: relative;
+}
+
+.slider_section .slider_view {
+  position: relative;
+  aspect-ratio: 1110 / 660;
+  overflow: hidden;
+  border: 4px solid var(--primary-color);
+  border-radius: 24px;
+  background-color: var(--primary-color);
+}
+
+.slider_section .slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.slider_section .slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slider_section .slide > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider_section .slide_caption {
+  position: absolute;
+  left: 0;
+  bottom: 56px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.slider_section .slide_caption h2 {
+  padding: 18px 24px;
+  border-radius: 16px 0 0 16px;
+  background-color: var(--primary-color);
+  color: #fff;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.slider_section .slide_caption p {
+  margin-top: -6px;
+  padding: 8px 40px;
+  border-radius: 14px 0 0 14px;
+  background-color: var(--accent-color);
+  color: #fff;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.slider_section .slider_arrow {
+  position: absolute;
+  top: 50%;
+  width: 53px;
+  height: 53px;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(219, 184, 165, 0.45);
+  color: #fff;
+  font-size: 20px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: var(--tran);
+}
+
+.slider_section .slider_arrow:hover {
+  background-color: var(--accent-color);
+}
+
+.slider_section .slider_next {
+  left: -83px;
+}
+
+.slider_section .slider_prev {
+  right: -83px;
+}
+
+.slider_section .slider_dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.slider_section .slider_dots button {
+  min-width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.slider_section .slider_dots button::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 10px;
+  background-color: var(--accent-color);
+  opacity: 0.6;
+  transition: var(--tran);
+}
+
+.slider_section .slider_dots button[aria-current="true"]::before {
+  width: 20px;
+  background-color: var(--primary-color);
+  opacity: 1;
+}
+/* ===== End slider_section ===== */
+
+/* ===== Start stats_section ===== */
+.stats_section {
+  padding: 78px 0 76px;
+  background-color: var(--bg-light);
+}
+
+.stats_section ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin: 0;
+  text-align: center;
+}
+
+.stats_section li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats_section .stat_icon {
+  width: 86px;
+  height: 86px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  transition: var(--tran);
+}
+
+.stats_section li:hover .stat_icon {
+  transform: translateY(-6px);
+}
+
+.stats_section .stat_icon img {
+  max-width: 46px;
+  height: auto;
+}
+
+.stats_section strong {
+  margin-top: 40px;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats_section li > span:last-child {
+  color: #606060;
+  font-size: 16px;
+  font-weight: 500;
+}
+/* ===== End stats_section ===== */
+
+/* ===== Start courses_section ===== */
+.courses_section {
+  padding: 90px 0 106px;
+  background-color: #f0f0f0;
+}
+
+.courses_section .course_card,
+.jobs_section .job_card {
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.14);
+  transition: var(--tran);
+}
+
+.courses_section .course_card:hover,
+.jobs_section .job_card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+.courses_section .course_card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 21px 26px;
+}
+
+.courses_section .course_card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 319 / 211;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.courses_section h3 {
+  min-height: 3.2em;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.courses_section dl {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.courses_section dl div:last-child {
+  text-align: left;
+}
+
+.courses_section dt {
+  color: #5f7778;
+  font-weight: 400;
+}
+
+.courses_section dd {
+  margin-top: 4px;
+}
+
+.courses_section .course_price {
+  margin-top: 32px;
+  padding: 7px;
+  border-radius: 8px;
+  background-color: #f0f0f0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.courses_section .course_price span {
+  color: #5f7778;
+}
+
+.courses_section .course_price strong {
+  font-size: 19px;
+  font-weight: 500;
+}
+/* ===== End courses_section ===== */
+
+/* ===== Start about_section ===== */
+.about_section {
+  padding: 48px 0 40px;
+  background-color: var(--bg-light);
+}
+
+.about_section .container {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 474px) 1fr;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
+.about_section h2 {
+  margin-bottom: 28px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.about_section p {
+  max-width: 280px;
+  margin-inline: auto;
+  color: #606060;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+.about_section .about_emblem {
+  width: 100%;
+  height: auto;
+}
+/* ===== End about_section ===== */
+
+/* ===== Start jobs_section ===== */
+.jobs_section {
+  padding: 110px 0 106px;
+  background-color: #f0f0f0;
+}
+
+.jobs_section .job_card {
+  padding: 28px 22px 24px;
+}
+
+.jobs_section .job_head {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.jobs_section .job_icon {
+  flex: 0 0 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+}
+
+.jobs_section h3 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.jobs_section .job_head p {
+  font-size: 14px;
+}
+
+.jobs_section h4 {
+  margin-block: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.jobs_section ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  list-style: disc;
+  font-size: 14px;
+  line-height: 1.9;
+}
+/* ===== End jobs_section ===== */
+
+/* ===== Start contact_section ===== */
+.contact_section {
+  padding: 92px 0 72px;
+  background-color: var(--bg-light);
+}
+
+.contact_section .container {
+  display: grid;
+  grid-template-columns: 1fr 540px;
+  align-items: start;
+  gap: 60px;
+}
+
+.contact_section .contact_head span {
+  color: #5f7778;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.contact_section .contact_head h2 {
+  max-width: 440px;
+  margin-top: 6px;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.contact_section .contact_form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 30px;
+  margin-top: 42px;
+}
+
+.contact_section .full {
+  grid-column: 1 / -1;
+}
+
+.contact_section label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.contact_section input,
+.contact_section textarea,
+.contact_section .phone_box {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: #e3e3e3;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.contact_section input,
+.contact_section textarea {
+  padding: 10px 16px;
+}
+
+.contact_section ::placeholder {
+  color: #6b6b6b;
+}
+
+.contact_section .phone_box input::placeholder {
+  color: var(--text-color);
+}
+
+.contact_section textarea {
+  display: block;
+  height: 156px;
+  resize: vertical;
+}
+
+.contact_section input:focus,
+.contact_section textarea:focus,
+.contact_section .phone_box:focus-within {
+  border-color: var(--primary-color);
+  outline: 2px solid var(--primary-color);
+}
+
+.contact_section [aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.contact_section .phone_box {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+}
+
+.contact_section .phone_box input {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding-inline: 4px;
+  border: 0;
+  outline: 0;
+  background: none;
+}
+
+.contact_section .form_end {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact_section button {
+  width: 160px;
+  height: 44px;
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  background-color: var(--primary-color);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--tran);
+}
+
+.contact_section button:hover {
+  background-color: transparent;
+  color: var(--primary-color);
+}
+
+.contact_section .form_msg {
+  font-size: 15px;
+}
+
+.contact_section .form_msg.error {
+  color: #b3261e;
+}
+/* ===== End contact_section ===== */
+
+/* ===== Start footer_section ===== */
+.footer_section {
+  padding-top: 80px;
+  background-color: #f0f0f0;
+}
+
+.footer_section .footer_logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 56px;
+}
+
+.footer_section .footer_logo img {
+  width: 100px;
+  height: auto;
+}
+
+.footer_section .logo_line {
+  width: 6px;
+  height: 50px;
+  border-radius: 6px;
+  background-color: var(--accent-color);
+  margin-inline: 12px 18px;
+}
+
+.footer_section .logo_text {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer_section .logo_text strong {
+  font-size: 32px;
+  line-height: 1.5;
+}
+
+.footer_section .logo_text span {
+  font-size: 21px;
+}
+
+.footer_section .footer_cols {
+  display: grid;
+  grid-template-columns: 1.3fr 1.3fr 1fr 1fr;
+  gap: 30px;
+  padding-bottom: 60px;
+}
+
+.footer_section h3 {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.footer_section .col_title {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.footer_section p {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.footer_section .footer_cols ul {
+  margin: 0;
+}
+
+.footer_section .footer_cols a {
+  display: inline-block;
+  padding: 5px 0;
+  color: var(--text-color);
+  font-size: 16px;
+  transition: var(--tran);
+}
+
+.footer_section .footer_cols a:hover {
+  color: #5f7778;
+  transform: translateX(-5px);
+}
+
+.footer_section .footer_bar {
+  padding: 22px 0;
+  background-color: #e6e6e6;
+}
+
+.footer_section .footer_bar .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* السوشيال على اليمين وحقوق النشر على الشمال زي التصميم */
+.footer_section .footer_bar ul {
+  direction: ltr;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+}
+
+.footer_section .footer_bar a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  color: #606060;
+  font-size: 18px;
+  transition: var(--tran);
+}
+
+.footer_section .footer_bar a:hover {
+  color: var(--primary-color);
+  transform: translateY(-3px);
+}
+
+.footer_section .footer_bar p {
+  margin: 0;
+  color: #555;
+  font-weight: 700;
+}
+/* ===== End footer_section ===== */
+
+/* ===== مقاسات السكاشن ===== */
+/* الأسهم بره الصورة محتاجة مساحة على الجنبين */
+@media (max-width: 1359.98px) {
+  .slider_section .slider_next {
+    left: 12px;
+  }
+
+  .slider_section .slider_prev {
+    right: 12px;
+  }
+
+  .slider_section .slider_arrow {
+    background-color: rgba(219, 184, 165, 0.9);
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .contact_section .container {
+    grid-template-columns: 1fr 480px;
+    gap: 30px;
+  }
+
+  .contact_section .contact_head h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .cards_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* الكارت التالت لوحده في السطر، فيتحط في النص */
+  .cards_grid > :nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 8.5px);
+  }
+
+  .about_section .container {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .about_section .about_emblem {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-width: 300px;
+    justify-self: center;
+  }
+
+  .about_section p {
+    font-size: 21px;
+  }
+
+  .contact_section .container {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .footer_section .footer_cols {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .slider_section .slide_caption {
+    bottom: 20px;
+  }
+
+  .slider_section .slide_caption h2 {
+    padding: 10px 14px;
+    font-size: 20px;
+  }
+
+  .slider_section .slide_caption p {
+    padding: 5px 20px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .slider_section {
+    padding-block: 20px 12px;
+  }
+
+  /* على الموبايل الكلام تحت الصورة عشان ما يغطيهاش */
+  .slider_section .slider_view {
+    display: grid;
+    aspect-ratio: auto;
+    border-radius: 16px;
+  }
+
+  .slider_section .slide {
+    position: static;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .slider_section .slide > img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .slider_section .slide_caption {
+    position: static;
+    flex: 1;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .slider_section .slide_caption h2 {
+    flex: 1;
+    border-radius: 0;
+    font-size: 17px;
+  }
+
+  .slider_section .slide_caption p {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  /* نص ارتفاع الصورة */
+  .slider_section .slider_arrow {
+    top: calc((100vw - 38px) * 0.375);
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .stats_section {
+    padding-block: 40px;
+  }
+
+  .courses_section,
+  .jobs_section,
+  .contact_section {
+    padding-block: 52px;
+  }
+
+  .section_head {
+    margin-bottom: 28px;
+  }
+
+  .section_head h2,
+  .about_section h2 {
+    font-size: 24px;
+  }
+
+  .contact_section .contact_head h2 {
+    font-size: 28px;
+  }
+
+  .contact_section .contact_form {
+    margin-top: 28px;
+  }
+
+  .footer_section {
+    padding-top: 48px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cards_grid,
+  .about_section .container,
+  .footer_section .footer_cols {
+    grid-template-columns: 1fr;
+  }
+
+  .cards_grid > :nth-child(3) {
+    width: 100%;
+  }
+
+  .contact_section .field {
+    grid-column: 1 / -1;
+  }
+
+  .stats_section ul {
+    gap: 8px;
+  }
+
+  .stats_section .stat_icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .stats_section .stat_icon img {
+    max-width: 32px;
+  }
+
+  .stats_section strong {
+    margin-top: 14px;
+    font-size: 26px;
+  }
+
+  .stats_section li > span:last-child {
+    font-size: 13px;
+  }
+
+  .footer_section .footer_logo img {
+    width: 64px;
+  }
+
+  .footer_section .logo_line {
+    height: 34px;
+    margin-inline: 6px 10px;
+  }
+
+  .footer_section .logo_text strong {
+    font-size: 16px;
+  }
+
+  .footer_section .logo_text span {
+    font-size: 13px;
+  }
+
+  .footer_section .footer_bar .container {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer_section .footer_bar ul {
+    gap: 5px;
+  }
+}
+
+/* ===================================================================
+   مقاسات التصميم بالظبط (عرض 1440) مأخوذة من طبقات Photoshop
+   =================================================================== */
+@media (min-width: 1200px) {
+  main .container,
+  .footer_section .container {
+    padding-inline: 15px;
+  }
+
+  /* الهيدر */
+  .header_section .main_nav .container {
+    min-height: 95px;
+    padding-inline: 15px;
+  }
+
+  .header_section .logo_line {
+    width: 6px;
+    height: 36px;
+    margin-inline: 7px 14px;
+  }
+
+  .header_section .logo_text strong {
+    line-height: 26px;
+  }
+
+  .header_section .logo_text span {
+    line-height: 22px;
+  }
+
+  .header_section .login_btn {
+    position: relative;
+    top: 2px;
+  }
+
+  .header_section .logo_text {
+    width: 245px;
+    position: relative;
+    top: 5px;
+  }
+
+  .header_section .nav_links {
+    position: relative;
+    top: 8px;
+  }
+
+  .header_section .nav_links li:first-child {
+    min-width: 73px;
+    margin-left: -7px;
+  }
+
+  /* السلايدر */
+  .slider_section {
+    height: 769px;
+    padding: 41px 0 0;
+  }
+
+  .slider_section .slide_caption {
+    position: static;
+  }
+
+  .slider_section .slide_caption h2,
+  .slider_section .slide_caption p {
+    position: absolute;
+    left: -4px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .slider_section .slide_caption h2 {
+    bottom: 96px;
+    width: 635px;
+    height: 94px;
+    padding: 0 16px 16px;
+    font-size: 24px;
+  }
+
+  .slider_section .slide_caption p {
+    bottom: 79px;
+    width: 430px;
+    height: 48px;
+    padding: 0;
+    font-size: 23px;
+  }
+
+  .slider_section .slider_dots {
+    margin-top: 17px;
+  }
+
+  .slider_section .slider_dots button {
+    min-width: 14px;
+    padding: 0;
+  }
+
+  .slider_section .slider_dots button::before,
+  .slider_section .slider_dots button[aria-current="true"]::before {
+    width: 8px;
+    height: 8px;
+  }
+
+  /* الأرقام */
+  .stats_section {
+    height: 365px;
+    padding: 79px 0 0;
+  }
+
+  .stats_section li:nth-child(1) .stat_icon {
+    position: relative;
+    top: 10px;
+    margin-bottom: 0;
+  }
+
+  .stats_section li:nth-child(1) strong {
+    position: relative;
+    left: -6px;
+  }
+
+  .stats_section li:nth-child(2) strong {
+    position: relative;
+    left: -12px;
+  }
+
+  .stats_section li:nth-child(3) strong {
+    position: relative;
+    left: -4px;
+  }
+
+  /* الدورات والوظايف: الكروت أعرض من الـ container بشوية */
+  .courses_section .cards_grid,
+  .jobs_section .cards_grid {
+    margin-left: -6px;
+    margin-right: -7px;
+  }
+
+  .courses_section {
+    height: 733px;
+    padding: 90px 0 0;
+  }
+
+  .courses_section .section_head,
+  .jobs_section .section_head {
+    height: 40px;
+  }
+
+  .more_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 106px;
+    height: 36px;
+    padding: 0;
+  }
+
+  .courses_section .course_card {
+    height: 451px;
+    padding: 19px 23px 0 21px;
+  }
+
+  .courses_section h3 {
+    min-height: 0;
+    height: 52px;
+    max-width: 292px;
+    margin-top: 6px;
+    line-height: 25px;
+    text-wrap: wrap;
+  }
+
+  .courses_section dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 19px;
+    margin-top: 23px;
+    line-height: 21px;
+  }
+
+  .courses_section dl div:last-child {
+    text-align: right;
+  }
+
+  .courses_section .course_price {
+    height: 39px;
+    margin-top: 29px;
+    padding: 0;
+    line-height: 39px;
+  }
+
+  /* عن المحجة */
+  .about_section {
+    height: 586px;
+  }
+
+  .about_section .container {
+    grid-template-columns: 252px 1fr 252px;
+    gap: 0;
+    align-items: start;
+  }
+
+  .about_section .about_emblem {
+    width: 474px;
+    justify-self: center;
+  }
+
+  .about_section .about_text {
+    padding-top: 99px;
+  }
+
+  .about_section h2 {
+    margin-bottom: 18px;
+    line-height: 44px;
+  }
+
+  .about_section p {
+    max-width: none;
+    width: 292px;
+    margin-inline: -20px;
+    line-height: 50px;
+  }
+
+  /* الوظايف */
+  .jobs_section {
+    height: 530px;
+    padding: 124px 0 0;
+  }
+
+  .jobs_section .section_head {
+    margin-bottom: 44px;
+  }
+
+  .jobs_section .job_card {
+    height: 216px;
+    padding: 28px 22px 0;
+  }
+
+  .jobs_section .job_head {
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .jobs_section h3 {
+    line-height: 34px;
+  }
+
+  .jobs_section .job_head p {
+    margin-top: 5px;
+    line-height: 22px;
+  }
+
+  .jobs_section h4 {
+    margin: 11px 2px 15px 0;
+    line-height: 22px;
+  }
+
+  .jobs_section ul {
+    padding-right: 21px;
+    line-height: 27px;
+  }
+
+  /* التواصل */
+  .contact_section {
+    height: 738px;
+    padding: 90px 0 0;
+  }
+
+  .contact_section .contact_head span {
+    display: block;
+    line-height: 32px;
+  }
+
+  .contact_section .contact_head h2 {
+    max-width: 520px;
+    width: max-content;
+    margin-top: 7px;
+    text-wrap: wrap;
+    line-height: 53px;
+  }
+
+  .contact_section .contact_form {
+    gap: 26px 30px;
+    margin-top: 58px;
+  }
+
+  .contact_section label {
+    margin-bottom: 14px;
+    line-height: 24px;
+  }
+
+  .contact_section input,
+  .contact_section .phone_box {
+    height: 48px;
+  }
+
+  .contact_section .phone_box input {
+    height: 44px;
+  }
+
+  .contact_section .form_end {
+    margin-top: -2px;
+  }
+
+  /* الفوتر */
+  .footer_section {
+    height: 628px;
+    padding-top: 81px;
+  }
+
+  .footer_section .footer_logo {
+    height: 105px;
+    margin-bottom: 75px;
+  }
+
+  .footer_section .logo_line {
+    margin-inline: 12px 29px;
+  }
+
+  .footer_section .logo_text strong {
+    white-space: nowrap;
+    font-size: 30px;
+    line-height: 44px;
+  }
+
+  .footer_section .logo_text span {
+    line-height: 32px;
+  }
+
+  .footer_section .footer_cols {
+    grid-template-columns: 286px 350px 225px 1fr;
+    gap: 0;
+    height: 294px;
+    padding: 0;
+  }
+
+  .footer_section .footer_logo .logo_text {
+    width: 366px;
+    position: relative;
+    top: 7px;
+  }
+
+  .footer_section h3 {
+    margin-bottom: 10px;
+    line-height: 24px;
+  }
+
+  .footer_section p {
+    margin-bottom: 14px;
+    line-height: 22px;
+  }
+
+  .footer_section .col_title {
+    margin-bottom: 28px;
+    line-height: 30px;
+  }
+
+  .footer_section .footer_cols a {
+    padding: 0;
+    line-height: 38px;
+  }
+
+  .footer_section .footer_bar {
+    height: 74px;
+    padding: 0;
+  }
+
+  .footer_section .footer_bar .container {
+    height: 74px;
+  }
+
+  .footer_section .footer_bar ul {
+    gap: 14px;
+    margin-right: -2px;
+  }
+
+  .footer_section .footer_bar p {
+    position: relative;
+    top: 3px;
+    margin-left: -31px;
+  }
+}
+
+/* الأسهم بره الصورة بنفس مكانها في التصميم */
+@media (min-width: 1360px) {
+  .slider_section .slider_next {
+    left: -100px;
+  }
+
+  .slider_section .slider_prev {
+    right: -100px;
+  }
+}
